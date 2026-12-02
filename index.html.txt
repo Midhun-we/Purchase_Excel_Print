@@ -1,0 +1,155 @@
+eytha file..!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Purchase/Sales Order Print</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <h1>Purchase/Sales Order Print</h1>
+        <p>Upload Purchase Excel | Select Required Values | Sort GP | Download Excel or A4 PDF</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>1. Upload Purchase Excel</h2>
+
+        <div class="upload-row">
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+
+            <button id="processButton" disabled>
+                Process Selected File
+            </button>
+        </div>
+
+        <p id="status" class="status">
+            Choose a SalesOrder Excel file to begin.
+        </p>
+
+        <p class="hint">
+            select cheytha file..!
+        </p>
+    </section>
+
+
+    <section class="panel">
+
+        <h2>2. Report Settings</h2>
+
+        <div class="settings-grid">
+
+            <div class="field">
+                <label>Worksheet</label>
+                <select id="sheetSelect" disabled></select>
+            </div>
+
+            <div class="field">
+                <label>Print Title</label>
+                <input id="reportTitle" value="SALES ORDER REPORT">
+            </div>
+
+            <div class="field">
+                <label>Sort by GP Value</label>
+                <select id="sortSelect">
+                    <option value="asc">Lowest to Highest</option>
+                    <option value="desc">Highest to Lowest</option>
+                    <option value="none">Original Order</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Print Font Size</label>
+                <select id="fontSize">
+                    <option value="7">7 pt - Compact</option>
+                    <option value="8" selected>8 pt - Normal</option>
+                    <option value="9">9 pt - Large</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="column-heading">
+            <div>
+                <h3>Choose Columns</h3>
+                <p class="hint">Reportil ninn aavasyam olla coloumns select cheyyuka.</p>
+            </div>
+
+            <div class="button-row">
+                <button id="selectRequired" class="required-btn" disabled>
+                    NEEDED VALUE
+                </button>
+
+                <button id="selectAll" class="secondary" disabled>
+                    SELECT ALL
+                </button>
+
+                <button id="selectNone" class="secondary" disabled>
+                    CLEAR ALL
+                </button>
+            </div>
+        </div>
+
+        <div id="columnList" class="column-list">
+            <div class="empty">Upload Excel to view columns.</div>
+        </div>
+
+    </section>
+
+
+    <section class="panel preview-panel">
+
+        <div class="preview-heading">
+            <div>
+                <h2>3. Preview Report</h2>
+                <p id="rowCount" class="hint">Waiting for workbook</p>
+            </div>
+
+            <div class="button-row">
+                <button id="downloadExcel" disabled>
+                    Download Excel
+                </button>
+
+                <button id="printButton" disabled>
+                    Print / Save PDF
+                </button>
+            </div>
+        </div>
+
+        <div id="printTitle" class="print-title">
+            SalesOrder REPORT
+        </div>
+
+        <div id="printInfo" class="print-info"></div>
+
+        <div id="preview" class="table-wrap">
+            <div class="empty">Your report will appear here.</div>
+        </div>
+
+        <div class="legend">
+            <span class="red-key">GP below 5: RED</span>
+            <span class="orange-key">GP 5 to below 10: ORANGE</span>
+            <span>GP 10 and above: BLACK |</span>
+          <span>By MIDHUN</span>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
